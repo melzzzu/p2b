@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Терминал — n</title>
+  <!-- n -->
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      animation: bgPulse 8s infinite ease-in-out;
+    }
+
+    @keyframes bgPulse {
+      0%, 100% { background: #000; }
+      50% { background: #0a0a0a; }
+    }
+
+    .frame {
+      position: relative;
+      padding: 40px 50px;
+      border: 1px solid rgba(255,255,255,0.2);
+      animation: framePulse 4s infinite ease-in-out;
+    }
+
+    @keyframes framePulse {
+      0%, 100% { border-color: rgba(255,255,255,0.2); }
+      50% { border-color: rgba(255,255,255,0.5); }
+    }
+
+    .frame::before,
+    .frame::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border: 1px solid #fff;
+    }
+    .frame::before {
+      top: -1px; left: -1px;
+      border-right: none; border-bottom: none;
+    }
+    .frame::after {
+      bottom: -1px; right: -1px;
+      border-left: none; border-top: none;
+    }
+
+    /* Буква n в правом нижнем углу */
+    .corner-n {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      font-size: 14px;
+      color: #444;
+      letter-spacing: 1px;
+      user-select: none;
+    }
+
+    h2 {
+      font-weight: normal;
+      font-size: 16px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin: 0 0 30px;
+      text-align: center;
+      color: #aaa;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #666;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    input {
+      background: transparent;
+      color: #fff;
+      border: none;
+      border-bottom: 1px solid #555;
+      padding: 10px 4px;
+      font-size: 20px;
+      width: 200px;
+      outline: none;
+      font-family: inherit;
+      letter-spacing: 2px;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+    input:focus {
+      border-bottom-color: #fff;
+    }
+
+    button {
+      background: transparent;
+      color: #fff;
+      border: 1px solid #555;
+      padding: 10px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    #msg {
+      margin-top: 25px;
+      font-size: 18px;
+      text-align: center;
+      min-height: 24px;
+      letter-spacing: 2px;
+      word-break: break-all;
+    }
+
+    .glitch {
+      animation: glitch 0.3s;
+    }
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      25% { transform: translate(-4px, 2px); }
+      50% { transform: translate(4px, -2px); }
+      75% { transform: translate(-2px, -1px); }
+      100% { transform: translate(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame" id="frame">
+    <span class="corner-n">n</span>
+    <h2>Терминал</h2>
+    <div class="hint">n7pAs2tY но -3</div>
+    <div class="row">
+      <input id="code" placeholder="..." autocomplete="off">
+      <button onclick="check()">ВОЙТИ</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    function check() {
+      const v = document.getElementById('code').value.trim().toUpperCase();
+      const msg = document.getElementById('msg');
+      const frame = document.getElementById('frame');
+
+      if (v === 'K7MXP2QV') {
+        msg.innerHTML = 'ЗАШИФРОВАННЫЙ_ID';
+      } else {
+        msg.innerHTML = '.';
+        frame.classList.add('glitch');
+        setTimeout(() => frame.classList.remove('glitch'), 300);
+      }
+    }
+
+    document.getElementById('code').addEventListener('keydown', e => {
+      if (e.key === 'Enter') check();
+    });
+  </script>
+</body>
+</html>
